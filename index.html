@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ada Sesuatu Buat Kamu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        iceBlue: '#bae6fd',
+                        pastelSky: '#e0f2fe',
+                        periwinkle: '#a5b4fc',
+                        softBlue: '#3b82f6',
+                        oceanBlue: '#2563eb',
+                        softNavy: '#1e3a8a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Gaya dasar & gradasi latar belakang nuansa biru langit, es, dan periwinkle */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 38%, #e0e7ff 74%, #f0f9ff 100%);
+            background-size: 260% 260%;
+            animation: gradientMove 15s ease infinite;
+            overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100vh;
+            min-height: 100dvh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efek kaca (Glassmorphism) lembut bernuansa putih & biru es */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.94);
+            box-shadow:
+                0 24px 60px rgba(37, 99, 235, 0.14),
+                0 4px 18px rgba(147, 197, 253, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        /* Transisi masuk & keluar antar halaman */
+        .step-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(22px) scale(0.97);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .step-section.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Bingkai foto profil pembuka */
+        .profile-ring {
+            background: linear-gradient(135deg, #60a5fa 0%, #a5b4fc 50%, #3b82f6 100%);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.22);
+        }
+
+        /* Animasi denyut lembut */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 2.6s ease-in-out infinite;
+        }
+
+        /* Animasi mengambang */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Tombol utama biru gradien bersinar */
+        .btn-primary {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 55%, #2563eb 100%);
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.48);
+            transition: all 0.25s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+        }
+        .btn-primary:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Ornamen awan pastel lembut di latar belakang */
+        .soft-cloud {
+            position: fixed;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(186, 230, 253, 0.38) 65%, rgba(255, 255, 255, 0) 100%);
+            filter: blur(20px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .cloud-1 { width: 320px; height: 160px; top: 5%; left: -40px; animation: driftRight 22s ease-in-out infinite alternate; }
+        .cloud-2 { width: 380px; height: 190px; bottom: 8%; right: -70px; animation: driftLeft 26s ease-in-out infinite alternate; }
+        .cloud-3 { width: 240px; height: 130px; top: 42%; right: 6%; opacity: 0.65; animation: driftRight 18s ease-in-out infinite alternate-reverse; }
+
+        @keyframes driftRight {
+            0% { transform: translateX(0px) translateY(0px); }
+            100% { transform: translateX(48px) translateY(-14px); }
+        }
+        @keyframes driftLeft {
+            0% { transform: translateX(0px) translateY(0px); }
+            100% { transform: translateX(-52px) translateY(12px); }
+        }
+
+        /* Canvas partikel & konfeti */
+        #bg-canvas, #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #bg-canvas { z-index: 1; }
+        #confetti-canvas { z-index: 50; }
+
+        /* =========================================================
+           SISTEM ANIMASI BUNGA MEKAR BERLAPIS (MULTI-LAYERED BLOOM)
+           ========================================================= */
+        .corner-garden {
+            position: fixed;
+            bottom: -10px;
+            pointer-events: none;
+            z-index: 2;
+            filter: drop-shadow(0 12px 24px rgba(30, 58, 138, 0.14));
+        }
+
+        .stem-path {
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+        }
+        .is-blooming .stem-path {
+            animation: growStem 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes growStem {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .leaf-el {
+            transform-box: view-box;
+            opacity: 0;
+            transform: scale(0.05) rotate(-18deg);
+        }
+        .is-blooming .leaf-el {
+            animation: leafGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes leafGrow {
+            0% { opacity: 0; transform: scale(0.05) rotate(-18deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .flower-head {
+            transform-box: view-box;
+            opacity: 0;
+            transform: scale(0.35) translateY(10px);
+        }
+        .is-blooming .flower-head {
+            animation: headPop 0.75s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+        }
+        @keyframes headPop {
+            0% { opacity: 0; transform: scale(0.35) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .petal-wrap {
+            transform-origin: 0px 0px;
+            opacity: 0;
+            transform: rotate(0deg) scale(0.25, 0.55);
+        }
+        .is-blooming .petal-wrap {
+            animation: petalUnfurl var(--dur, 1.35s) cubic-bezier(0.2, 0.9, 0.25, 1) var(--delay, 0.4s) forwards;
+        }
+        @keyframes petalUnfurl {
+            0% {
+                opacity: 0;
+                transform: rotate(0deg) scale(0.25, 0.52);
+            }
+            35% {
+                opacity: 0.95;
+            }
+            100% {
+                opacity: 1;
+                transform: rotate(var(--ang, 0deg)) scale(1, 1);
+            }
+        }
+
+        .sway-wrap {
+            transform-origin: bottom center;
+            animation: gentleSway 6s ease-in-out infinite alternate;
+        }
+        .sway-wrap-slow {
+            transform-origin: bottom center;
+            animation: gentleSway 7.5s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes gentleSway {
+            0% { transform: rotate(-2.2deg); }
+            100% { transform: rotate(2.2deg); }
+        }
+
+        .stamen-group {
+            opacity: 0;
+            transform: scale(0.3);
+            transform-origin: 0px 0px;
+        }
+        .is-blooming .stamen-group {
+            animation: stamenReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) var(--sdelay, 1.25s) forwards;
+        }
+        @keyframes stamenReveal {
+            0% { opacity: 0; transform: scale(0.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .pollen-dot {
+            opacity: 0;
+        }
+        .is-blooming .pollen-dot {
+            animation: pollenFloat 3.2s ease-in-out var(--pdelay, 1.5s) infinite;
+        }
+        @keyframes pollenFloat {
+            0%, 100% { opacity: 0; transform: translateY(4px) scale(0.6); }
+            45% { opacity: 0.95; transform: translateY(-6px) scale(1.1); }
+        }
+
+        .petal-shadow {
+            filter: drop-shadow(0 3px 6px rgba(30, 58, 138, 0.18));
+        }
+
+        /* =========================================================
+           ANIMASI EQUALIZER MUSIK (POJOK KANAN ATAS)
+           ========================================================= */
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #2563eb, #60a5fa);
+            transition: height 0.2s ease;
+        }
+        .is-playing .eq-bar-1 { animation: eqBounce 0.75s ease-in-out infinite alternate; }
+        .is-playing .eq-bar-2 { animation: eqBounce 0.55s ease-in-out 0.15s infinite alternate; }
+        .is-playing .eq-bar-3 { animation: eqBounce 0.65s ease-in-out 0.3s infinite alternate; }
+        @keyframes eqBounce {
+            0% { height: 5px; }
+            100% { height: 15px; }
+        }
+
+        /* =========================================================
+           GAYA GALERI FOTO POLAROID (RESPONSIF HP & DESKTOP)
+           ========================================================= */
+        .polaroid-card {
+            background: #ffffff;
+            padding: 5px 5px 14px 5px;
+            border-radius: 8px;
+            box-shadow:
+                0 10px 20px rgba(30, 58, 138, 0.12),
+                0 2px 6px rgba(147, 197, 253, 0.22);
+            border: 1px solid rgba(226, 232, 240, 0.85);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        @media (min-width: 640px) {
+            .polaroid-card {
+                padding: 8px 8px 22px 8px;
+                border-radius: 10px;
+            }
+        }
+        .polaroid-tilt-1 { transform: rotate(-2deg); }
+        .polaroid-tilt-2 { transform: rotate(1.5deg); }
+        .polaroid-tilt-3 { transform: rotate(-1.5deg); }
+        @media (min-width: 640px) {
+            .polaroid-tilt-1 { transform: rotate(-3deg); }
+            .polaroid-tilt-2 { transform: rotate(2deg); }
+            .polaroid-tilt-3 { transform: rotate(-2deg); }
+        }
+        .polaroid-card:hover {
+            transform: rotate(0deg) translateY(-6px) scale(1.04);
+            box-shadow:
+                0 18px 32px rgba(37, 99, 235, 0.18),
+                0 4px 12px rgba(147, 197, 253, 0.35);
+            z-index: 20;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center px-4 pt-16 pb-8 sm:p-6 relative text-slate-700 select-none">
+
+    <!-- Audio Backsound (lagu.mp3 di folder yang sama dengan index.html) -->
+    <audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
+
+    <!-- Tombol Play/Pause Musik Glassmorphism di Pojok Kanan Atas -->
+    <button id="btn-music" type="button" aria-label="Putar atau jeda musik" title="Putar / Jeda Lagu" class="fixed top-3 right-3 sm:top-4 sm:right-4 z-40 glass-card rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-2 text-xs font-semibold text-softNavy hover:scale-105 active:scale-95 transition cursor-pointer shadow-md">
+        <div id="eq-bars" class="flex items-end gap-[2.5px] h-4 w-4 justify-center">
+            <span class="eq-bar eq-bar-1 h-1.5"></span>
+            <span class="eq-bar eq-bar-2 h-2.5"></span>
+            <span class="eq-bar eq-bar-3 h-1.5"></span>
+        </div>
+        <span id="music-label" class="hidden sm:inline">Musik</span>
+    </button>
+
+    <!-- Definisi Gradasi SVG Bersama (Global Gradients) untuk seluruh bunga -->
+    <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+        <defs>
+            <linearGradient id="petalOuterGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#1d4ed8"/>
+                <stop offset="32%" stop-color="#3b82f6"/>
+                <stop offset="72%" stop-color="#93c5fd"/>
+                <stop offset="100%" stop-color="#e0f2fe"/>
+            </linearGradient>
+            <linearGradient id="petalMidGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="38%" stop-color="#60a5fa"/>
+                <stop offset="78%" stop-color="#bae6fd"/>
+                <stop offset="100%" stop-color="#ffffff"/>
+            </linearGradient>
+            <linearGradient id="petalInnerGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="45%" stop-color="#c7d2fe"/>
+                <stop offset="85%" stop-color="#f0f9ff"/>
+                <stop offset="100%" stop-color="#ffffff"/>
+            </linearGradient>
+            <linearGradient id="petalBudGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#3730a3"/>
+                <stop offset="40%" stop-color="#6366f1"/>
+                <stop offset="80%" stop-color="#a5b4fc"/>
+                <stop offset="100%" stop-color="#e0e7ff"/>
+            </linearGradient>
+            <linearGradient id="leafSageGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2d6a6a"/>
+                <stop offset="55%" stop-color="#5a9a9b"/>
+                <stop offset="100%" stop-color="#a7d7d8"/>
+            </linearGradient>
+            <linearGradient id="stemGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#2b5f66"/>
+                <stop offset="100%" stop-color="#5fa3a0"/>
+            </linearGradient>
+            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="55%" stop-color="#fde047" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#93c5fd" stop-opacity="0"/>
+            </radialGradient>
+        </defs>
+    </svg>
+
+    <!-- Awan pastel biru-putih yang melayang halus -->
+    <div class="soft-cloud cloud-1"></div>
+    <div class="soft-cloud cloud-2"></div>
+    <div class="soft-cloud cloud-3"></div>
+
+    <!-- Taman Bunga Sudut Kiri Bawah -->
+    <div id="corner-left" class="corner-garden -left-5 sm:left-0 w-24 h-28 sm:w-56 sm:h-64 opacity-55 sm:opacity-90 is-blooming"></div>
+    <!-- Taman Bunga Sudut Kanan Bawah -->
+    <div id="corner-right" class="corner-garden -right-5 sm:right-0 w-24 h-28 sm:w-56 sm:h-64 opacity-55 sm:opacity-90 is-blooming"></div>
+
+    <!-- Canvas untuk bintang, gelembung biru es, dan kilauan perak -->
+    <canvas id="bg-canvas"></canvas>
+    <!-- Canvas untuk hujan kelopak bunga melengkung, konfeti biru-perak & hati biru -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Kontainer Utama -->
+    <main class="relative z-10 w-full max-w-md mx-auto my-auto">
+
+        <!-- =========================================
+             0. HALAMAN PROFIL PEMBUKA
+             ========================================= -->
+        <section id="step-profile" class="step-section active flex-col items-center text-center glass-card rounded-3xl p-6 sm:p-9">
+            <!-- Foto Profil Kamu (ganti file dengan foto_aku.jpg) -->
+            <div class="relative mb-4 animate-float">
+                <div class="profile-ring p-1 rounded-full w-28 h-28 sm:w-32 sm:h-32">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-sky-100 border-2 border-white">
+                        <img src="foto_aku.jpg" alt="Foto Profilku" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><defs><linearGradient id=&quot;gp&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;><stop offset=&quot;0%&quot; stop-color=&quot;%23e0f2fe&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;%23bfdbfe&quot;/></linearGradient></defs><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;url(%23gp)&quot;/><circle cx=&quot;100&quot; cy=&quot;76&quot; r=&quot;34&quot; fill=&quot;%2360a5fa&quot; opacity=&quot;0.85&quot;/><path d=&quot;M38 176 C38 138 66 118 100 118 C134 118 162 138 162 176&quot; fill=&quot;%2360a5fa&quot; opacity=&quot;0.85&quot;/><text x=&quot;100&quot; y=&quot;188&quot; text-anchor=&quot;middle&quot; font-family=&quot;sans-serif&quot; font-size=&quot;12&quot; font-weight=&quot;600&quot; fill=&quot;%231e3a8a&quot;>foto_aku.jpg</text></svg>`);"/>
+                    </div>
+                </div>
+                <span class="absolute bottom-1 right-1 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-blue-100 text-base">
+                    💙
+                </span>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-600 bg-sky-50/90 border border-blue-200/80 px-3 py-1 rounded-full mb-3">
+                💙💙❤️💙💙
+            </span>
+
+            <h1 class="font-poppins text-2xl sm:text-[26px] font-bold text-softNavy leading-snug mb-1.5">
+                Hai jen, ini aku</h1>
+            <p class="text-xs font-medium text-blue-500 mb-4">
+                Aku si Gantengmu itu 😏
+            </p>
+
+            <!-- Kotak Kata-Kata Pembuka Profil -->
+            <div class="bg-sky-50/75 border border-blue-200/80 rounded-2xl p-4 w-full mb-6 backdrop-blur-sm">
+                <p class="text-[13px] sm:text-sm text-slate-600 leading-relaxed">
+                    Aku mungkin bukan orang yang paling jago merangkai kata. Tapi malam ini, aku bikin halaman kecil ini khusus buat kamu...Ini alasan aku begadang hehe bukan main Efootball ya🫶.
+                </p>
+            </div>
+
+            <button id="btn-start-profile" class="btn-primary text-white font-semibold py-3 px-8 sm:py-3.5 sm:px-9 rounded-full text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                <span>Lanjut</span>
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </button>
+        </section>
+
+        <!-- =========================================
+             1. HALAMAN PEMBUKA (HERO CARD & BUNGA MEKAR)
+             ========================================= -->
+        <section id="step-opening" class="step-section flex-col items-center text-center glass-card rounded-3xl p-6 sm:p-9">
+            <!-- Wadah Bunga Utama Besar & 2 Kuncup Pendamping -->
+            <div id="hero-flower-box" class="relative w-48 h-36 sm:w-64 sm:h-48 -mt-1 mb-1 flex items-end justify-center cursor-pointer is-blooming" title="Klik bunganya untuk melihat animasi mekar lagi ✨">
+                <!-- Diisi oleh fungsi renderHeroGarden() -->
+            </div>
+
+            <!-- Tombol kecil Ulangi Mekar -->
+            <button id="btn-rebloom" type="button" class="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-blue-600 bg-sky-50/90 hover:bg-sky-100 border border-blue-200/80 px-3 py-1 rounded-full mb-3.5 transition cursor-pointer shadow-sm">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>Ulangi Mekar</span>
+            </button>
+
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-blue-500 mb-1.5">Sebuah Pesan Kecil</span>
+            <h2 class="font-poppins text-xl sm:text-[26px] font-bold text-softNavy leading-snug mb-2.5">
+                Ada sesuatu yang mau aku bilang...
+            </h2>
+            <p class="text-[13px] sm:text-[15px] text-slate-600 mb-5 sm:mb-6 leading-relaxed">
+                Luangin waktu sebentar ya buat baca ini pelan-pelan. Nggak panjang kok, cuma mau jujur tentang apa yang aku rasain.
+            </p>
+
+            <div class="flex items-center justify-center gap-3 w-full">
+                <button id="btn-back-profile" type="button" class="px-5 py-3 rounded-full text-sm sm:text-base font-semibold text-blue-600 bg-sky-50/90 border border-blue-100 hover:bg-sky-100 transition cursor-pointer">
+                    Kembali
+                </button>
+                <button id="btn-open" class="btn-primary text-white font-semibold py-3 px-7 sm:py-3.5 sm:px-8 rounded-full text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                    <span>Buka Pesan</span>
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================
+             2. KARTU PESAN BERTAHAP (4 KARTU)
+             ========================================= -->
+        <section id="step-cards" class="step-section flex-col items-center text-center glass-card rounded-3xl p-6 sm:p-9 relative">
+            <div id="card-mini-flower" class="w-16 h-16 sm:w-20 sm:h-20 -mt-1 mb-1 flex items-center justify-center is-blooming"></div>
+
+            <div id="dots-container" class="flex items-center gap-2 mb-4 sm:mb-5"></div>
+
+            <div id="card-content" class="w-full min-h-[165px] sm:min-h-[185px] flex flex-col items-center justify-center transition-all duration-300">
+                <div id="card-emoji" class="text-4xl mb-2.5 sm:mb-3 animate-float">☁️</div>
+                <h2 id="card-title" class="font-poppins text-lg sm:text-2xl font-bold text-softNavy mb-2.5 sm:mb-3 leading-snug">
+                    Judul Kartu
+                </h2>
+                <p id="card-text" class="text-[13.5px] sm:text-base text-slate-600 leading-relaxed">
+                    Isi pesan manis akan muncul di sini.
+                </p>
+            </div>
+
+            <div class="flex items-center justify-between w-full mt-6 sm:mt-7 gap-3">
+                <button id="btn-prev" class="px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-blue-600 bg-sky-50/90 border border-blue-100 hover:bg-sky-100 transition cursor-pointer">
+                    Kembali
+                </button>
+                <button id="btn-next" class="btn-primary text-white font-semibold py-2.5 px-6 sm:px-7 rounded-full text-xs sm:text-base flex items-center gap-1.5 cursor-pointer ml-auto">
+                    <span id="btn-next-label">Lanjut</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- <!-- =========================================
+             3. PERTANYAAN UTAMA
+             ========================================= -->
+        <section id="step-question" class="step-section flex-col items-center text-center glass-card rounded-3xl p-6 sm:p-9 relative overflow-visible">
+            <div class="text-4xl sm:text-5xl mb-3 animate-soft-pulse">💙</div>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-blue-500 mb-2">Jadi... Pertanyaannya</span>
+            
+            <p class="text-[13.5px] sm:text-[15px] text-slate-600 leading-relaxed mb-3">
+                Selama ini aku selalu suka caraku pulang—entah ke tempat atau ke percakapan. Tapi akhir-akhir ini, aku sadar, yang paling bikin tenang justru ngobrol sama kamu.
+            </p>
+            
+            <h2 class="font-poppins text-lg sm:text-xl font-bold text-softNavy leading-snug mb-3">
+                Boleh nggak kalau mulai hari ini, kamu nggak cuma jadi tempat favoritku buat cerita, tapi juga jadi pacarku?
+            </h2>
+
+            <p id="tease-message" class="text-[13px] sm:text-sm text-blue-600 font-medium min-h-[24px] mb-5 sm:mb-6 transition-all duration-300">
+                Nggak usah buru-buru, tapi jawabnya jujur ya 😊
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+                <button id="btn-yes" class="btn-primary text-white font-bold py-3 sm:py-3.5 px-8 rounded-full text-sm sm:text-base w-full sm:w-auto cursor-pointer z-10 whitespace-nowrap">
+                    Mau Banget! 💙
+                </button>
+                <button id="btn-no" class="bg-white/90 border-2 border-blue-200 text-slate-500 hover:text-blue-600 hover:border-blue-300 font-semibold py-2.5 sm:py-3 px-6 rounded-full text-sm sm:text-base w-full sm:w-auto whitespace-nowrap flex-shrink-0 transition-all duration-200 cursor-pointer shadow-sm">
+                    Nanti dulu
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================
+             4. HALAMAN PERAYAAN (YES)
+             ========================================= -->
+        <section id="step-yes" class="step-section flex-col items-center text-center glass-card rounded-3xl p-5 sm:p-8">
+            <div id="celebration-bouquet" class="w-48 h-32 sm:w-64 sm:h-44 -mt-1 mb-1 flex items-end justify-center flex-shrink-0 is-blooming"></div>
+
+            <h2 class="font-poppins text-xl sm:text-3xl font-bold text-blue-600 mb-2">
+                Yeay! Makasih banyak ya!
+            </h2>
+
+            <p class="text-[13px] sm:text-[15px] text-slate-600 leading-relaxed mb-4">
+                Jujur aku seneng banget sekarang. Makasih udah mau jadi bagian paling spesial di hari-hariku. Mari kita bikin banyak cerita seru dan kenangan indah bareng ke depannya! ✨
+            </p>
+
+            <!-- Grid 3 Foto Polaroid Responsif -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full items-center justify-items-center mb-4">
+                <figure class="polaroid-card polaroid-tilt-1 w-full">
+                    <div class="w-full aspect-square rounded-md overflow-hidden bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100 relative">
+                        <img src="foto1.jpg" alt="Momen manis" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><defs><linearGradient id=&quot;g1&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;><stop offset=&quot;0%&quot; stop-color=&quot;%23e0f2fe&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;%23bfdbfe&quot;/></linearGradient></defs><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;url(%23g1)&quot;/><path d=&quot;M100 122 C100 122 68 98 68 76 C68 62 79 52 91 52 C97 52 100 56 100 56 C100 56 103 52 109 52 C121 52 132 62 132 76 C132 98 100 122 100 122 Z&quot; fill=&quot;%2360a5fa&quot; opacity=&quot;0.85&quot;/><text x=&quot;100&quot; y=&quot;154&quot; text-anchor=&quot;middle&quot; font-family=&quot;sans-serif&quot; font-size=&quot;15&quot; font-weight=&quot;600&quot; fill=&quot;%231e3a8a&quot;>foto1.jpg</text></svg>`);"/>
+                    </div>
+                    <figcaption class="text-[9.5px] sm:text-[11px] font-semibold text-softNavy mt-1.5 sm:mt-2 truncate">Smile Roblox😏</figcaption>
+                </figure>
+
+                <figure class="polaroid-card polaroid-tilt-2 w-full">
+                    <div class="w-full aspect-square rounded-md overflow-hidden bg-gradient-to-br from-indigo-100 via-sky-50 to-blue-100 relative">
+                        <img src="foto2.jpg" alt="Senyum favoritku" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><defs><linearGradient id=&quot;g2&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;><stop offset=&quot;0%&quot; stop-color=&quot;%23dbeafe&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;%23c7d2fe&quot;/></linearGradient></defs><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;url(%23g2)&quot;/><circle cx=&quot;100&quot; cy=&quot;88&quot; r=&quot;30&quot; fill=&quot;%2393c5fd&quot; opacity=&quot;0.8&quot;/><path d=&quot;M88 94 Q100 105 112 94&quot; stroke=&quot;%23ffffff&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/><circle cx=&quot;90&quot; cy=&quot;82&quot; r=&quot;3&quot; fill=&quot;%23ffffff&quot;/><circle cx=&quot;110&quot; cy=&quot;82&quot; r=&quot;3&quot; fill=&quot;%23ffffff&quot;/><text x=&quot;100&quot; y=&quot;154&quot; text-anchor=&quot;middle&quot; font-family=&quot;sans-serif&quot; font-size=&quot;15&quot; font-weight=&quot;600&quot; fill=&quot;%231e3a8a&quot;>foto2.jpg</text></svg>`);"/>
+                    </div>
+                    <figcaption class="text-[9.5px] sm:text-[11px] font-semibold text-softNavy mt-1.5 sm:mt-2 truncate">Eh banyak...💙</figcaption>
+                </figure>
+
+                <figure class="polaroid-card polaroid-tilt-3 w-full">
+                    <div class="w-full aspect-square rounded-md overflow-hidden bg-gradient-to-br from-sky-50 via-blue-100 to-indigo-50 relative">
+                        <img src="foto3.jpg" alt="Cerita kita" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><defs><linearGradient id=&quot;g3&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;><stop offset=&quot;0%&quot; stop-color=&quot;%23f0f9ff&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;%23bae6fd&quot;/></linearGradient></defs><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;url(%23g3)&quot;/><path d=&quot;M100 54 L106 78 L130 84 L106 90 L100 114 L94 90 L70 84 L94 78 Z&quot; fill=&quot;%233b82f6&quot; opacity=&quot;0.8&quot;/><text x=&quot;100&quot; y=&quot;154&quot; text-anchor=&quot;middle&quot; font-family=&quot;sans-serif&quot; font-size=&quot;15&quot; font-weight=&quot;600&quot; fill=&quot;%231e3a8a&quot;>foto3.jpg</text></svg>`);"/>
+                    </div>
+                    <figcaption class="text-[9.5px] sm:text-[11px] font-semibold text-softNavy mt-1.5 sm:mt-2 truncate">mochiiii🫶</figcaption>
+                </figure>
+            </div>
+
+            <div id="special-date-badge" class="inline-flex items-center gap-1.5 bg-sky-100/90 border border-blue-200 text-blue-700 text-[11px] sm:text-xs font-semibold px-3.5 py-1 rounded-full mb-1.5 shadow-sm"></div>
+            <p class="text-[11.5px] sm:text-xs font-medium text-blue-500 mb-3.5 sm:mb-4 leading-relaxed">
+                Screenshot halaman ini buat bukti ya 💙 <br>
+                Sebenarnya 3 foto doang ga cukup 😭
+            </p>
+
+            <div class="bg-sky-50/75 border border-blue-200/80 rounded-2xl p-3.5 sm:p-5 w-full mb-4 sm:mb-5 backdrop-blur-sm">
+                <p class="text-xs sm:text-sm text-softNavy font-medium leading-relaxed text-center">
+                    "mari berkelana tanpa rencana, <br>
+                     biarkan angin dan semesta jadi pemandu, karena setiap tempat indah akan sia sia jika tidak ada kamu untuk aku kagumi disana." ☁️ 💙
+                </p>
+            </div>
+
+            <button id="btn-replay" class="text-xs sm:text-sm font-semibold text-blue-500 hover:text-blue-700 transition underline underline-offset-4 cursor-pointer">
+                Ulangi dari Awal
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Catatan Kaki Kecil -->
+    <footer class="relative z-10 mt-5 text-center text-[10.5px] sm:text-xs text-slate-500/85 px-4">
+        Sebenarnya aku begadang bukan main Efootball, tapi buat project ini hehe 💙
+    </footer>
+
+    <script>
+        /* =========================================================
+           GENERATOR BUNGA SVG BERLAPIS (MULTI-LAYERED LOTUS / PEONY)
+           ========================================================= */
+        function buildBloomHead({ cx, cy, scale = 1, baseDelay = 0.45, outerGrad = 'petalOuterGrad', midGrad = 'petalMidGrad', innerGrad = 'petalInnerGrad', compact = false }) {
+            const pOuter = "M0,0 C-18,-14 -24,-44 0,-64 C24,-44 18,-14 0,0 Z";
+            const pMid   = "M0,0 C-15,-12 -20,-36 0,-52 C20,-36 15,-12 0,0 Z";
+            const pInner = "M0,0 C-11,-10 -14,-26 0,-38 C14,-26 11,-10 0,0 Z";
+
+            const outerAngles = [-78, -52, -26, 0, 26, 52, 78];
+            const midAngles   = [-58, -32, -10, 10, 32, 58];
+            const innerAngles = [-30, 0, 30];
+
+            const layer = (angles, path, grad, startDelay, dur, opacity = 1) =>
+                angles.map((ang, i) => {
+                    const spreadOrder = Math.abs(ang) / 80;
+                    const delay = (startDelay + spreadOrder * 0.22 + i * 0.04).toFixed(2);
+                    return `<g class="petal-wrap petal-shadow" style="--ang:${ang}deg; --delay:${delay}s; --dur:${dur}s; opacity:${opacity};">
+                                <path d="${path}" fill="url(#${grad})" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+                            </g>`;
+                }).join('');
+
+            const stamenAngles = [-42, -24, -8, 8, 24, 42];
+            const stamens = stamenAngles.map(ang => {
+                const rad = (ang - 90) * Math.PI / 180;
+                const len = compact ? 18 : 26;
+                const tx = (Math.cos(rad) * len).toFixed(1);
+                const ty = (Math.sin(rad) * len).toFixed(1);
+                return `<line x1="0" y1="-2" x2="${tx}" y2="${ty}" stroke="#fef9c3" stroke-width="1.3" stroke-linecap="round"/>
+                        <circle cx="${tx}" cy="${ty}" r="${compact ? 1.8 : 2.3}" fill="#fde047"/>`;
+            }).join('');
+
+            const pollen = compact ? '' : `
+                <circle class="pollen-dot" cx="-34" cy="-58" r="2.2" fill="#ffffff" style="--pdelay:${(baseDelay + 1.2).toFixed(2)}s"/>
+                <circle class="pollen-dot" cx="38" cy="-52" r="2" fill="#fef08a" style="--pdelay:${(baseDelay + 1.6).toFixed(2)}s"/>
+                <circle class="pollen-dot" cx="0" cy="-76" r="2.4" fill="#e0f2fe" style="--pdelay:${(baseDelay + 1.9).toFixed(2)}s"/>
+            `;
+
+            return `
+                <g transform="translate(${cx}, ${cy}) scale(${scale})">
+                    <g class="flower-head" style="animation-delay:${(baseDelay - 0.12).toFixed(2)}s">
+                        ${layer(outerAngles, pOuter, outerGrad, baseDelay, 1.35, 0.96)}
+                        ${layer(midAngles, pMid, midGrad, baseDelay + 0.18, 1.2, 0.98)}
+                        <g class="stamen-group" style="--sdelay:${(baseDelay + 0.85).toFixed(2)}s">
+                            <circle cx="0" cy="-16" r="${compact ? 14 : 20}" fill="url(#coreGlow)"/>
+                            ${stamens}
+                        </g>
+                        ${layer(innerAngles, pInner, innerGrad, baseDelay + 0.34, 1.1, 0.92)}
+                        <path d="M-12,2 Q0,10 12,2 Q6,-4 0,0 Q-6,-4 -12,2 Z" fill="url(#leafSageGrad)"/>
+                        ${pollen}
+                    </g>
+                </g>
+            `;
+        }
+
+        function renderHeroGarden() {
+            const box = document.getElementById('hero-flower-box');
+            box.innerHTML = `
+                <svg viewBox="0 0 260 190" class="w-full h-full overflow-visible sway-wrap" fill="none">
+                    <path class="stem-path" d="M130 185 Q110 148 72 108" stroke="url(#stemGrad)" stroke-width="3.6" stroke-linecap="round" style="animation-delay:0.1s"/>
+                    <path class="stem-path" d="M130 185 Q150 148 188 108" stroke="url(#stemGrad)" stroke-width="3.6" stroke-linecap="round" style="animation-delay:0.15s"/>
+                    <path class="stem-path" d="M130 185 Q128 140 130 92" stroke="url(#stemGrad)" stroke-width="4.5" stroke-linecap="round"/>
+
+                    <g class="leaf-el" style="animation-delay:0.35s; transform-origin:122px 158px;">
+                        <path d="M122 158 C92 154 78 134 86 116 C106 126 118 142 122 158 Z" fill="url(#leafSageGrad)"/>
+                    </g>
+                    <g class="leaf-el" style="animation-delay:0.42s; transform-origin:138px 158px;">
+                        <path d="M138 158 C168 154 182 134 174 116 C154 126 142 142 138 158 Z" fill="url(#leafSageGrad)"/>
+                    </g>
+
+                    ${buildBloomHead({ cx: 70, cy: 108, scale: 0.62, baseDelay: 0.55, outerGrad: 'petalBudGrad', midGrad: 'petalMidGrad' })}
+                    ${buildBloomHead({ cx: 190, cy: 108, scale: 0.62, baseDelay: 0.65, outerGrad: 'petalBudGrad', midGrad: 'petalMidGrad' })}
+                    ${buildBloomHead({ cx: 130, cy: 96, scale: 1.08, baseDelay: 0.35 })}
+                </svg>
+            `;
+        }
+
+        function renderCornerGardens() {
+            document.getElementById('corner-left').innerHTML = `
+                <svg viewBox="0 0 240 260" class="w-full h-full overflow-visible sway-wrap" fill="none">
+                    <path class="stem-path" d="M60 260 Q72 195 108 136" stroke="url(#stemGrad)" stroke-width="4.5" stroke-linecap="round"/>
+                    <path class="stem-path" d="M55 260 Q110 218 168 180" stroke="url(#stemGrad)" stroke-width="3.6" stroke-linecap="round" style="animation-delay:0.2s"/>
+                    <g class="leaf-el" style="animation-delay:0.4s; transform-origin:78px 206px;">
+                        <path d="M78 206 C42 194 26 168 38 144 C64 162 76 184 78 206 Z" fill="url(#leafSageGrad)"/>
+                    </g>
+                    <g class="leaf-el" style="animation-delay:0.5s; transform-origin:114px 218px;">
+                        <path d="M114 218 C144 202 162 182 152 158 C128 176 118 196 114 218 Z" fill="url(#leafSageGrad)"/>
+                    </g>
+                    ${buildBloomHead({ cx: 108, cy: 136, scale: 1.0, baseDelay: 0.5 })}
+                    ${buildBloomHead({ cx: 168, cy: 180, scale: 0.68, baseDelay: 0.85, outerGrad: 'petalBudGrad', midGrad: 'petalInnerGrad' })}
+                </svg>
+            `;
+
+            document.getElementById('corner-right').innerHTML = `
+                <svg viewBox="0 0 240 260" class="w-full h-full overflow-visible sway-wrap-slow" fill="none">
+                    <path class="stem-path" d="M180 260 Q168 198 132 142" stroke="url(#stemGrad)" stroke-width="4.5" stroke-linecap="round" style="animation-delay:0.15s"/>
+                    <path class="stem-path" d="M185 260 Q130 220 74 188" stroke="url(#stemGrad)" stroke-width="3.5" stroke-linecap="round" style="animation-delay:0.3s"/>
+                    <g class="leaf-el" style="animation-delay:0.45s; transform-origin:162px 210px;">
+                        <path d="M162 210 C196 196 212 172 200 148 C176 164 164 188 162 210 Z" fill="url(#leafSageGrad)"/>
+                    </g>
+                    ${buildBloomHead({ cx: 132, cy: 142, scale: 0.96, baseDelay: 0.65, outerGrad: 'petalBudGrad', midGrad: 'petalMidGrad' })}
+                    ${buildBloomHead({ cx: 74, cy: 188, scale: 0.64, baseDelay: 1.0 })}
+                </svg>
+            `;
+        }
+
+        function renderMiniCardFlower() {
+            const box = document.getElementById('card-mini-flower');
+            box.classList.remove('is-blooming');
+            box.innerHTML = `
+                <svg viewBox="0 0 110 90" class="w-full h-full overflow-visible" fill="none">
+                    ${buildBloomHead({ cx: 55, cy: 70, scale: 0.78, baseDelay: 0.08, compact: true })}
+                </svg>
+            `;
+            void box.offsetWidth;
+            box.classList.add('is-blooming');
+        }
+
+        function renderCelebrationBouquet() {
+            const box = document.getElementById('celebration-bouquet');
+            box.classList.remove('is-blooming');
+            box.innerHTML = `
+                <svg viewBox="0 0 280 190" class="w-full h-full overflow-visible sway-wrap" fill="none">
+                    <path class="stem-path" d="M140 178 Q112 138 66 96" stroke="url(#stemGrad)" stroke-width="3.6" stroke-linecap="round"/>
+                    <path class="stem-path" d="M140 178 Q168 138 214 96" stroke="url(#stemGrad)" stroke-width="3.6" stroke-linecap="round" style="animation-delay:0.08s"/>
+                    <path class="stem-path" d="M140 178 Q126 128 102 82" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round" style="animation-delay:0.12s"/>
+                    <path class="stem-path" d="M140 178 Q154 128 178 82" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round" style="animation-delay:0.16s"/>
+                    <path class="stem-path" d="M140 178 L140 78" stroke="url(#stemGrad)" stroke-width="4.6" stroke-linecap="round"/>
+
+                    <g class="leaf-el" style="animation-delay:0.25s; transform-origin:122px 142px;">
+                        <path d="M122 142 C84 140 68 118 78 96 C100 108 114 126 122 142 Z" fill="url(#leafSageGrad)"/>
+                    </g>
+                    <g class="leaf-el" style="animation-delay:0.3s; transform-origin:158px 142px;">
+                        <path d="M158 142 C196 140 212 118 202 96 C180 108 166 126 158 142 Z" fill="url(#leafSageGrad)"/>
+                    </g>
+
+                    ${buildBloomHead({ cx: 64, cy: 96, scale: 0.65, baseDelay: 0.35, outerGrad: 'petalBudGrad', midGrad: 'petalInnerGrad' })}
+                    ${buildBloomHead({ cx: 216, cy: 96, scale: 0.65, baseDelay: 0.4, outerGrad: 'petalBudGrad', midGrad: 'petalInnerGrad' })}
+                    ${buildBloomHead({ cx: 100, cy: 84, scale: 0.82, baseDelay: 0.28 })}
+                    ${buildBloomHead({ cx: 180, cy: 84, scale: 0.82, baseDelay: 0.32 })}
+                    ${buildBloomHead({ cx: 140, cy: 78, scale: 1.08, baseDelay: 0.2 })}
+
+                    <path d="M124 156 Q140 166 156 156" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M140 161 Q124 172 118 182" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M140 161 Q156 172 162 182" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="140" cy="160" r="5.5" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+                </svg>
+            `;
+            void box.offsetWidth;
+            box.classList.add('is-blooming');
+        }
+
+        function replayHeroBloom() {
+            const box = document.getElementById('hero-flower-box');
+            box.classList.remove('is-blooming');
+            renderHeroGarden();
+            void box.offsetWidth;
+            box.classList.add('is-blooming');
+        }
+
+        /* =========================================
+           DATA KARTU PESAN BERTAHAP
+           ========================================= */
+        const cards = [
+            {
+                emoji: "☁️",
+                title: "I love uuuu mochiii",
+                text: "Sadar ga nggak kamu? ngobrol sama kamu atau sekadar tukar cerita sehari-hari selalu sukses bikin hari aku terasa lebih semangat dan menyenangkan, dan semua itu aku tersadar ketika kamu sering cerita atau yapping ga jelas ituu...hihi bagiku itu lucu."
+            },
+            {
+                emoji: "✨",
+                title: "Sosok yang bikin kagum",
+                text: "Aku suka cara kamu melihat hal-hal kecil, caramu tersenyum karena pipimu selalu tumpah kalau kamu senyum hehe, dan yappingmu setiap kamu cerita, itu salah satu hal yang paling aku kagumi dan syukuri (apalagi kalau bisa gigit pipi kamu☹️🥺 when yah...)."
+            },
+            {
+                emoji: "🌊",
+                title: "Nyaman itu nggak bisa dipaksa",
+                text: "Bareng kamu, semuanya terasa berwarna dan apa adanya. Nggak perlu pura-pura jadi orang lain, dan rasa nyaman ini bikin aku makin yakin sama perasaanku walaupun aku juga bingung sama kamu kalau lagi ngambek salah aku dimana hehe, tapi ya itu yang membuat hidup aku bewarna jadi...Terima kasih ya."
+            },
+            {
+                emoji: "💌",
+                title: "Satu hal yang mau aku ungkapin",
+                text: "Setelah menyimpannya cukup lama (ga selama itu sih), hari ini aku mau jujur dan berani bertanya langsung. Aku harap kamu siap membaca pertanyaan berikutnya..."
+            }
+        ];
+
+        let currentCardIndex = 0;
+        let dodgeCount = 0;
+
+        const teaseMessages = [
+            "Ehh, tombolnya malu-malu tuh 😅",
+            "Boleh dipikirin lagi pelan-pelan kok jen 😊",
+            "haha, ga mau Coba lihat tombol biru di sebelah nya kah jen? 😏",
+            "Oke deh, tombolnya udah capek lari. Kamu yakin banget jen? ✨",
+            "No father kalau butuh waktu kok jen, tapi aku ngarep yang biru di pencet sih 🥺"
+        ];
+
+        /* =========================================
+           ELEMEN DOM
+           ========================================= */
+        const sections = {
+            profile: document.getElementById('step-profile'),
+            opening: document.getElementById('step-opening'),
+            cards: document.getElementById('step-cards'),
+            question: document.getElementById('step-question'),
+            yes: document.getElementById('step-yes')
+        };
+
+        const btnStartProfile = document.getElementById('btn-start-profile');
+        const btnBackProfile = document.getElementById('btn-back-profile');
+        const btnOpen = document.getElementById('btn-open');
+        const btnRebloom = document.getElementById('btn-rebloom');
+        const heroFlowerBox = document.getElementById('hero-flower-box');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnNextLabel = document.getElementById('btn-next-label');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const btnReplay = document.getElementById('btn-replay');
+        const specialDateBadge = document.getElementById('special-date-badge');
+
+        const bgMusic = document.getElementById('bgMusic');
+        const btnMusic = document.getElementById('btn-music');
+        const eqBars = document.getElementById('eq-bars');
+        let fadeInterval = null;
+
+        const dotsContainer = document.getElementById('dots-container');
+        const cardContent = document.getElementById('card-content');
+        const cardEmoji = document.getElementById('card-emoji');
+        const cardTitle = document.getElementById('card-title');
+        const cardText = document.getElementById('card-text');
+        const teaseMessage = document.getElementById('tease-message');
+
+        function formatSpecialDate() {
+            try {
+                const formatted = new Intl.DateTimeFormat('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(new Date());
+                specialDateBadge.textContent = `📅 ${formatted}`;
+            } catch {
+                specialDateBadge.textContent = '📅 Hari Spesial Kita';
+            }
+        }
+
+        function setMusicUI(playing) {
+            if (playing) {
+                eqBars.classList.add('is-playing');
+            } else {
+                eqBars.classList.remove('is-playing');
+            }
+        }
+
+        function playMusicWithFade() {
+            if (!bgMusic) return;
+            try {
+                bgMusic.volume = 0;
+                const playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        setMusicUI(true);
+                        clearInterval(fadeInterval);
+                        let vol = 0;
+                        fadeInterval = setInterval(() => {
+                            vol = Math.min(vol + 0.05, 0.7);
+                            bgMusic.volume = vol;
+                            if (vol >= 0.7) clearInterval(fadeInterval);
+                        }, 120);
+                    }).catch(() => {
+                        setMusicUI(false);
+                    });
+                }
+            } catch {
+                setMusicUI(false);
+            }
+        }
+
+        function toggleMusic() {
+            if (!bgMusic) return;
+            if (bgMusic.paused) {
+                playMusicWithFade();
+            } else {
+                clearInterval(fadeInterval);
+                bgMusic.pause();
+                setMusicUI(false);
+            }
+        }
+
+        function showSection(targetKey) {
+            Object.values(sections).forEach(sec => sec.classList.remove('active'));
+            if (targetKey === 'question') resetNoButton();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                sections[targetKey].classList.add('active');
+                if (targetKey === 'opening') {
+                    replayHeroBloom();
+                } else if (targetKey === 'yes') {
+                    formatSpecialDate();
+                    renderCelebrationBouquet();
+                }
+            }, 60);
+        }
+
+        function renderDots() {
+            dotsContainer.innerHTML = '';
+            cards.forEach((_, idx) => {
+                const dot = document.createElement('span');
+                dot.className = idx === currentCardIndex
+                    ? 'h-2 w-8 rounded-full bg-gradient-to-r from-sky-400 to-blue-600 transition-all duration-300 shadow-sm'
+                    : idx < currentCardIndex
+                        ? 'h-2 w-2.5 rounded-full bg-blue-300 transition-all duration-300'
+                        : 'h-2 w-2 rounded-full bg-blue-100 transition-all duration-300';
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateCard(index) {
+            cardContent.style.opacity = '0';
+            cardContent.style.transform = 'translateY(10px)';
+            renderMiniCardFlower();
+
+            setTimeout(() => {
+                const card = cards[index];
+                cardEmoji.textContent = card.emoji;
+                cardTitle.textContent = card.title;
+                cardText.textContent = card.text;
+
+                // Pastikan tombol Kembali selalu tampil & bisa diklik di semua kartu
+                btnPrev.classList.remove('opacity-0', 'pointer-events-none');
+
+                btnNextLabel.textContent = (index === cards.length - 1) ? 'Lihat Pertanyaan' : 'Lanjut';
+                renderDots();
+                cardContent.style.opacity = '1';
+                cardContent.style.transform = 'translateY(0)';
+            }, 180);
+        }
+
+        function moveNoButton() {
+            dodgeCount++;
+            teaseMessage.textContent = teaseMessages[Math.min(dodgeCount - 1, teaseMessages.length - 1)];
+            const scale = Math.min(1 + dodgeCount * 0.04, 1.18);
+            btnYes.style.transform = `scale(${scale})`;
+
+            btnNo.style.width = 'auto';
+            btnNo.style.position = 'fixed';
+            btnNo.style.zIndex = '40';
+
+            const cardRect = sections.question.getBoundingClientRect();
+            const yesRect = btnYes.getBoundingClientRect();
+            const noW = btnNo.offsetWidth || 120;
+            const noH = btnNo.offsetHeight || 44;
+
+            const pad = 16;
+            const minX = Math.max(pad, cardRect.left - 36);
+            const maxX = Math.min(window.innerWidth - noW - pad, cardRect.right + 36 - noW);
+            const minY = Math.max(pad + 44, cardRect.top - 16);
+            const maxY = Math.min(window.innerHeight - noH - pad, cardRect.bottom + 36 - noH);
+
+            let targetX = minX;
+            let targetY = minY;
+
+            for (let attempt = 0; attempt < 25; attempt++) {
+                const candidateX = minX + Math.random() * Math.max(0, maxX - minX);
+                const candidateY = minY + Math.random() * Math.max(0, maxY - minY);
+                const buffer = 14;
+                const overlapsYes = !(
+                    candidateX + noW + buffer < yesRect.left ||
+                    candidateX > yesRect.right + buffer ||
+                    candidateY + noH + buffer < yesRect.top ||
+                    candidateY > yesRect.bottom + buffer
+                );
+                targetX = candidateX;
+                targetY = candidateY;
+                if (!overlapsYes) break;
+            }
+
+            btnNo.style.left = `${Math.round(targetX)}px`;
+            btnNo.style.top = `${Math.round(targetY)}px`;
+        }
+
+        function clampNoButtonNearCard() {
+            if (btnNo.style.position !== 'fixed') return;
+            const cardRect = sections.question.getBoundingClientRect();
+            const noW = btnNo.offsetWidth || 120;
+            const noH = btnNo.offsetHeight || 44;
+            const pad = 16;
+            const minX = Math.max(pad, cardRect.left - 36);
+            const maxX = Math.min(window.innerWidth - noW - pad, cardRect.right + 36 - noW);
+            const minY = Math.max(pad + 44, cardRect.top - 16);
+            const maxY = Math.min(window.innerHeight - noH - pad, cardRect.bottom + 36 - noH);
+            const currentX = parseFloat(btnNo.style.left) || minX;
+            const currentY = parseFloat(btnNo.style.top) || minY;
+            btnNo.style.left = `${Math.round(Math.min(Math.max(currentX, minX), Math.max(minX, maxX)))}px`;
+            btnNo.style.top = `${Math.round(Math.min(Math.max(currentY, minY), Math.max(minY, maxY)))}px`;
+        }
+
+        function resetNoButton() {
+            dodgeCount = 0;
+            teaseMessage.textContent = 'Nggak usah buru-buru, tapi jawabnya jujur ya 😊';
+            btnYes.style.transform = 'scale(1)';
+            btnNo.style.position = '';
+            btnNo.style.left = '';
+            btnNo.style.top = '';
+            btnNo.style.width = '';
+            btnNo.style.zIndex = '';
+        }
+
+        /* =========================================
+           EVENT LISTENERS
+           ========================================= */
+        btnMusic.addEventListener('click', toggleMusic);
+        btnRebloom.addEventListener('click', replayHeroBloom);
+        heroFlowerBox.addEventListener('click', replayHeroBloom);
+
+        btnStartProfile.addEventListener('click', () => {
+            if (bgMusic && bgMusic.paused) playMusicWithFade();
+            showSection('opening');
+        });
+
+        btnBackProfile.addEventListener('click', () => {
+            showSection('profile');
+        });
+
+        btnOpen.addEventListener('click', () => {
+            if (bgMusic && bgMusic.paused) playMusicWithFade();
+            currentCardIndex = 0;
+            updateCard(0);
+            showSection('cards');
+        });
+
+        btnNext.addEventListener('click', () => {
+            if (currentCardIndex < cards.length - 1) {
+                currentCardIndex++;
+                updateCard(currentCardIndex);
+            } else {
+                showSection('question');
+            }
+        });
+
+        btnPrev.addEventListener('click', () => {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                updateCard(currentCardIndex);
+            } else {
+                showSection('opening');
+            }
+        });
+
+        btnNo.addEventListener('mouseenter', moveNoButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        }, { passive: false });
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        btnYes.addEventListener('click', () => {
+            resetNoButton();
+            showSection('yes');
+            launchCelebration();
+        });
+
+        btnReplay.addEventListener('click', () => {
+            stopCelebration();
+            showSection('profile');
+        });
+
+        /* =========================================
+           CANVAS 1: GELEMBUNG BIRU, BINTANG & KILAUAN PERAK
+           ========================================= */
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let bgParticles = [];
+
+        function resizeCanvases() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function createBgParticles() {
+            bgParticles = [];
+            const count = Math.min(Math.floor(window.innerWidth / 28), 34);
+            const palette = ['#60a5fa', '#93c5fd', '#a5b4fc', '#ffffff', '#e2e8f0'];
+
+            for (let i = 0; i < count; i++) {
+                const randType = Math.random();
+                bgParticles.push({
+                    x: Math.random() * bgCanvas.width,
+                    y: Math.random() * bgCanvas.height,
+                    size: Math.random() * 7 + 4,
+                    speedY: Math.random() * 0.38 + 0.16,
+                    speedX: (Math.random() - 0.5) * 0.24,
+                    opacity: Math.random() * 0.38 + 0.18,
+                    type: randType < 0.48 ? 'bubble' : (randType < 0.8 ? 'star' : 'heart'),
+                    color: palette[Math.floor(Math.random() * palette.length)]
+                });
+            }
+        }
+
+        function drawHeart(ctx, x, y, size, color, opacity) {
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = color;
+            ctx.translate(x, y);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-size / 2, -size / 2, -size, size / 3, 0, size);
+            ctx.bezierCurveTo(size, size / 3, size / 2, -size / 2, 0, 0);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawSparkleStar(ctx, x, y, size, color, opacity) {
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = color;
+            ctx.translate(x, y);
+            ctx.beginPath();
+            for (let i = 0; i < 4; i++) {
+                ctx.lineTo(0, -size);
+                ctx.lineTo(size * 0.28, -size * 0.28);
+                ctx.rotate(Math.PI / 2);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+            bgParticles.forEach(p => {
+                p.y -= p.speedY;
+                p.x += p.speedX;
+
+                if (p.y < -20) {
+                    p.y = bgCanvas.height + 20;
+                    p.x = Math.random() * bgCanvas.width;
+                }
+
+                if (p.type === 'heart') {
+                    drawHeart(bgCtx, p.x, p.y, p.size, p.color, p.opacity);
+                } else if (p.type === 'star') {
+                    drawSparkleStar(bgCtx, p.x, p.y, p.size * 0.72, p.color, p.opacity + 0.1);
+                } else {
+                    bgCtx.save();
+                    bgCtx.globalAlpha = p.opacity * 0.75;
+                    bgCtx.strokeStyle = '#ffffff';
+                    bgCtx.fillStyle = 'rgba(186, 230, 253, 0.24)';
+                    bgCtx.lineWidth = 1.2;
+                    bgCtx.beginPath();
+                    bgCtx.arc(p.x, p.y, p.size * 0.75, 0, Math.PI * 2);
+                    bgCtx.fill();
+                    bgCtx.stroke();
+                    bgCtx.restore();
+                }
+            });
+
+            requestAnimationFrame(animateBg);
+        }
+
+        /* =========================================
+           CANVAS 2: PERAYAAN KELOPAK MELENGKUNG, KONFETI & HATI
+           ========================================= */
+        let confettiPieces = [];
+        let confettiAnimId = null;
+
+        function launchCelebration() {
+            confettiPieces = [];
+            const colors = ['#2563eb', '#3b82f6', '#60a5fa', '#bae6fd', '#a5b4fc', '#ffffff', '#cbd5e1'];
+
+            for (let i = 0; i < 125; i++) {
+                const r = Math.random();
+                confettiPieces.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: Math.random() * -confettiCanvas.height,
+                    size: Math.random() * 10 + 7,
+                    speedY: Math.random() * 2.4 + 1.5,
+                    speedX: (Math.random() - 0.5) * 2.2,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 4.5,
+                    swayAmp: Math.random() * 1.4 + 0.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    shape: r < 0.52 ? 'petal' : (r < 0.78 ? 'heart' : 'rect')
+                });
+            }
+
+            if (!confettiAnimId) animateConfetti();
+        }
+
+        function drawCurvedPetal(ctx, size, color) {
+            ctx.fillStyle = color;
+            ctx.globalAlpha = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(0, size * 0.7);
+            ctx.bezierCurveTo(-size * 0.85, size * 0.2, -size * 0.65, -size * 0.8, 0, -size * 0.95);
+            ctx.bezierCurveTo(size * 0.65, -size * 0.8, size * 0.85, size * 0.2, 0, size * 0.7);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+            confettiPieces.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.022) * p.swayAmp;
+                p.rotation += p.rotationSpeed;
+
+                if (p.y > confettiCanvas.height + 24) {
+                    p.y = -24;
+                    p.x = Math.random() * confettiCanvas.width;
+                }
+
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rotation * Math.PI) / 180);
+
+                if (p.shape === 'petal') {
+                    drawCurvedPetal(cCtx, p.size, p.color);
+                } else if (p.shape === 'heart') {
+                    drawHeart(cCtx, 0, 0, p.size, p.color, 0.92);
+                } else {
+                    cCtx.fillStyle = p.color;
+                    cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                }
+
+                cCtx.restore();
+            });
+
+            confettiAnimId = requestAnimationFrame(animateConfetti);
+        }
+
+        function stopCelebration() {
+            if (confettiAnimId) {
+                cancelAnimationFrame(confettiAnimId);
+                confettiAnimId = null;
+            }
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvases();
+            createBgParticles();
+            clampNoButtonNearCard();
+        });
+
+        window.onload = function () {
+            resizeCanvases();
+            createBgParticles();
+            animateBg();
+            renderCornerGardens();
+            renderHeroGarden();
+            renderDots();
+            formatSpecialDate();
+        };
+    </script>
+</body>
+</html>
